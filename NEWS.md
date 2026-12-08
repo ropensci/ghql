@@ -1,3 +1,8 @@
+# ghql (development version)
+
+* `exec()` now finds variables by parsing the query, so a `$` inside a string or a comment, such as `"$USD"`, is no longer taken for a variable (#47, @chenyangsu).
+* `Fragment$fragment()` now checks the fragment with the parser, as `Query$query()` does for queries, so an invalid fragment stops with an error when it is created rather than when it is sent.
+
 # ghql 0.1.3
 
 * New maintainer: Christopher Smolen. Mark Padgham remains an author (#40).

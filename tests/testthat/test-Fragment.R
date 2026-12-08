@@ -39,3 +39,15 @@ test_that("Fragment class fails well", {
   rr <- Fragment$new()
   expect_error(rr$fragment(), "\"name\" is missing")
 })
+
+test_that("Fragment checks the fragment when it is created", {
+  aa <- Fragment$new()
+  expect_error(
+    aa$fragment("Broken", "fragment on Repository { name "),
+    "fragment 'Broken' does not parse"
+  )
+  expect_equal(length(aa$fragments), 0)
+
+  aa$fragment("Ok", "fragment on Repository { name }")
+  expect_named(aa$fragments, "Ok")
+})
