@@ -52,17 +52,37 @@ Fragment <- R6::R6Class(
       }
     },
 
-    #' @description create a fragment by name
+    #' @description create a fragment by name. The fragment is checked
+    #' with the 'libgraphqlparser' parser, as queries are in
+    #' `Query$query()`, and an invalid fragment stops with an error.
     #' @param name (character) fragment name
     #' @param x (character) the fragment
     #' @return nothing returned; sets fragments internally
     fragment = function(name, x) {
+      private$check_fragment(name, x)
       self$fragments <-
         c(
           self$fragments,
           stats::setNames(list(structure(x, class = "fragment", name = name)),
             name)
         )
+    }
+  ),
+
+  private = list(
+    # @description parse the fragment as it will be sent by
+    # `GraphqlClient$exec()`, with its name filled in, and stop if it
+    # does not parse
+    # @param name (character) fragment name
+    # @param x (character) the fragment
+    check_fragment = function(name, x) {
+      force(name)
+      force(x)
+      named <- sub("fragment on", sprintf("fragment %s on", name), x)
+      z <- tryCatch(graphql::graphql2json(named), error = function(e) e)
+      if (inherits(z, "error"))
+        stop(sprintf("fragment '%s' does not parse: %s", name, z$message),
+          call. = FALSE)
     }
   )
 )

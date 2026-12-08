@@ -79,7 +79,9 @@ frag$fragments$Stargazers
 \if{html}{\out{<a id="method-Fragment-fragment"></a>}}
 \if{latex}{\out{\hypertarget{method-Fragment-fragment}{}}}
 \subsection{\code{Fragment$fragment()}}{
-  create a fragment by name
+  create a fragment by name. The fragment is checked
+with the 'libgraphqlparser' parser, as queries are in
+`Query$query()`, and an invalid fragment stops with an error.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{Fragment$fragment(name, x)}
